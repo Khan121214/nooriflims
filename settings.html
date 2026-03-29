@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Noori Flims Admin - Manage business settings">
+  <meta name="author" content="Noori Flims">
+  
+  <title>Settings - Noori Flims Admin</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📸</text></svg>">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="../css/style.css">
+  
+  <!-- Admin Styles -->
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+  <!-- Admin Sidebar -->
+  <aside class="admin-sidebar">
+    <div class="sidebar-header">
+      <a href="dashboard.html" class="sidebar-logo">
+        <span class="logo-icon">📸</span>
+        <span class="logo-text">Noori Flims</span>
+      </a>
+      <p style="font-size: 0.8rem; color: rgba(255,255,255,0.7); margin-top: 5px;">Admin Panel</p>
+    </div>
+    
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-link">
+        <i class="fas fa-tachometer-alt"></i> Dashboard
+      </a>
+      <a href="submissions.html" class="nav-link">
+        <i class="fas fa-clipboard-list"></i> Form Submissions
+      </a>
+      <a href="pages.html" class="nav-link">
+        <i class="fas fa-file-alt"></i> Page Content
+      </a>
+      <a href="gallery-manager.html" class="nav-link">
+        <i class="fas fa-images"></i> Gallery Manager
+      </a>
+      <a href="services-manager.html" class="nav-link">
+        <i class="fas fa-concierge-bell"></i> Services Manager
+      </a>
+      <a href="settings.html" class="nav-link active">
+        <i class="fas fa-cog"></i> Settings
+      </a>
+    </nav>
+    
+    <div class="sidebar-footer">
+      <a href="../index.html" class="nav-link" target="_blank">
+        <i class="fas fa-external-link-alt"></i> View Website
+      </a>
+      <a href="#" class="nav-link" id="logout-btn">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="admin-main">
+    <div class="admin-header">
+      <h1 class="admin-title">Settings</h1>
+      <p class="admin-subtitle">Manage business information and website settings</p>
+    </div>
+    
+    <form id="settings-form">
+      <!-- Business Information -->
+      <div class="admin-card">
+        <h2 class="admin-card-title">Business Information</h2>
+        
+        <div class="settings-grid">
+          <div class="settings-section">
+            <h3>Basic Info</h3>
+            
+            <div class="admin-form-group">
+              <label class="admin-form-label">Business Name</label>
+              <input type="text" class="admin-form-input" id="business-name" placeholder="Noori Flims">
+            </div>
+            
+            <div class="admin-form-group">
+              <label class="admin-form-label">Tagline</label>
+              <input type="text" class="admin-form-input" id="tagline" placeholder="Capturing Your Precious Moments">
+            </div>
+            
+            <div class="admin-form-group">
+              <label class="admin-form-label">About Text</label>
+              <textarea class="admin-form-textarea" id="about-text" placeholder="Brief description about your business..."></textarea>
+            </div>
+          </div>
+          
+          <div class="settings-section">
+            <h3>Contact Information</h3>
+            
+            <div class="admin-form-group">
+              <label class="admin-form-label">Email Address</label>
+              <input type="email" class="admin-form-input" id="email" placeholder="jk.khb2050@gmail.com">
+            </div>
+            
+            <div class="admin-form-group">
+              <label class="admin-form-label">WhatsApp Number</label>
+              <input type="text" class="admin-form-input" id="whatsapp" placeholder="+93794598807">
+            </div>
+            
+            <div class="admin-form-group">
+              <label class="admin-form-label">Address</label>
+              <input type="text" class="admin-form-input" id="address" placeholder="California, Sacramento">
+            </div>
+            
+            <div class="admin-form-group">
+              <label class="admin-form-label">Business Hours</label>
+              <input type="text" class="admin-form-input" id="business-hours" placeholder="Mon - Sat: 9:00 AM - 7:00 PM">
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Social Media -->
+      <div class="admin-card">
+        <h2 class="admin-card-title">Social Media Links</h2>
+        
+        <div class="settings-grid">
+          <div class="settings-section">
+            <h3>Social Profiles</h3>
+            
+            <div class="admin-form-group">
+              <label class="admin-form-label"><i class="fab fa-facebook"></i> Facebook URL</label>
+              <input type="url" class="admin-form-input" id="facebook" placeholder="https://facebook.com/nooriflims">
+            </div>
+            
+            <div class="admin-form-group">
+              <label class="admin-form-label"><i class="fab fa-instagram"></i> Instagram URL</label>
+              <input type="url" class="admin-form-input" id="instagram" placeholder="https://instagram.com/nooriflims">
+            </div>
+            
+            <div class="admin-form-group">
+              <label class="admin-form-label"><i class="fab fa-youtube"></i> YouTube URL</label>
+              <input type="url" class="admin-form-input" id="youtube" placeholder="https://youtube.com/nooriflims">
+            </div>
+          </div>
+          
+          <div class="settings-section">
+            <h3>Additional Settings</h3>
+            
+            <div class="admin-form-group">
+              <label class="admin-form-label">Admin Password</label>
+              <input type="password" class="admin-form-input" id="admin-password" placeholder="Enter new password (leave blank to keep current)">
+            </div>
+            
+            <div class="admin-form-group">
+              <label class="admin-form-label">Confirm Password</label>
+              <input type="password" class="admin-form-input" id="confirm-password" placeholder="Confirm new password">
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Save Button -->
+      <div class="admin-card">
+        <div style="display: flex; gap: 15px;">
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-save"></i> Save Settings
+          </button>
+          <button type="button" class="btn btn-outline" id="reset-settings-btn">
+            <i class="fas fa-undo"></i> Reset to Default
+          </button>
+        </div>
+      </div>
+    </form>
+    
+    <!-- Data Management -->
+    <div class="admin-card">
+      <h2 class="admin-card-title">Data Management</h2>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+        <div class="settings-section">
+          <h3>Export Data</h3>
+          <p style="color: var(--text-light); margin-bottom: 15px;">Download all your data as a backup</p>
+          <button class="btn btn-outline" id="export-data-btn">
+            <i class="fas fa-download"></i> Export All Data
+          </button>
+        </div>
+        
+        <div class="settings-section">
+          <h3>Import Data</h3>
+          <p style="color: var(--text-light); margin-bottom: 15px;">Restore data from a backup file</p>
+          <input type="file" id="import-file" accept=".json" style="display: none;">
+          <button class="btn btn-outline" id="import-data-btn">
+            <i class="fas fa-upload"></i> Import Data
+          </button>
+        </div>
+        
+        <div class="settings-section">
+          <h3>Clear Data</h3>
+          <p style="color: var(--text-light); margin-bottom: 15px;">Remove all submissions and gallery images</p>
+          <button class="btn btn-outline" id="clear-data-btn" style="color: #e74c3c; border-color: #e74c3c;">
+            <i class="fas fa-trash"></i> Clear All Data
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Admin JavaScript -->
+  <script src="../js/admin.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Check authentication
+      if (!AdminUtils.checkAuth()) {
+        window.location.href = 'login.html';
+        return;
+      }
+      
+      // Load settings
+      loadSettings();
+      
+      // Event listeners
+      document.getElementById('settings-form').addEventListener('submit', saveSettings);
+      document.getElementById('reset-settings-btn').addEventListener('click', resetSettings);
+      document.getElementById('export-data-btn').addEventListener('click', exportData);
+      document.getElementById('import-data-btn').addEventListener('click', () => document.getElementById('import-file').click());
+      document.getElementById('import-file').addEventListener('change', importData);
+      document.getElementById('clear-data-btn').addEventListener('click', clearData);
+      document.getElementById('logout-btn').addEventListener('click', function(e) {
+        e.preventDefault();
+        AdminUtils.logout();
+      });
+    });
+    
+    function loadSettings() {
+      const settings = AdminUtils.loadSettings();
+      
+      document.getElementById('business-name').value = settings.businessName || '';
+      document.getElementById('tagline').value = settings.heroSubtitle || '';
+      document.getElementById('about-text').value = settings.aboutText || '';
+      document.getElementById('email').value = settings.email || '';
+      document.getElementById('whatsapp').value = settings.whatsapp || '';
+      document.getElementById('address').value = settings.address || '';
+      document.getElementById('business-hours').value = settings.businessHours || '';
+      document.getElementById('facebook').value = settings.facebook || '';
+      document.getElementById('instagram').value = settings.instagram || '';
+      document.getElementById('youtube').value = settings.youtube || '';
+    }
+    
+    function saveSettings(e) {
+      e.preventDefault();
+      
+      const password = document.getElementById('admin-password').value;
+      const confirmPassword = document.getElementById('confirm-password').value;
+      
+      if (password && password !== confirmPassword) {
+        AdminUtils.showNotification('Passwords do not match', 'error');
+        return;
+      }
+      
+      const settings = {
+        businessName: document.getElementById('business-name').value,
+        heroSubtitle: document.getElementById('tagline').value,
+        aboutText: document.getElementById('about-text').value,
+        email: document.getElementById('email').value,
+        whatsapp: document.getElementById('whatsapp').value,
+        address: document.getElementById('address').value,
+        businessHours: document.getElementById('business-hours').value,
+        facebook: document.getElementById('facebook').value,
+        instagram: document.getElementById('instagram').value,
+        youtube: document.getElementById('youtube').value
+      };
+      
+      if (password) {
+        // In a real app, you'd hash this password
+        localStorage.setItem('noori_admin_password', password);
+      }
+      
+      AdminUtils.saveSettingsToStorage(settings);
+    }
+    
+    function resetSettings() {
+      if (!confirm('Are you sure you want to reset all settings to default?')) {
+        return;
+      }
+      
+      localStorage.removeItem('noori_settings');
+      loadSettings();
+      AdminUtils.showNotification('Settings reset to default', 'success');
+    }
+    
+    function exportData() {
+      const data = {
+        settings: AdminUtils.getSettings(),
+        submissions: AdminUtils.getSubmissions(),
+        gallery: AdminUtils.getGallery(),
+        pageContent: AdminUtils.getPageContent(),
+        services: JSON.parse(localStorage.getItem('noori_services') || '[]'),
+        packages: JSON.parse(localStorage.getItem('noori_packages') || '[]'),
+        exportDate: new Date().toISOString()
+      };
+      
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `noori-flims-backup-${new Date().toISOString().split('T')[0]}.json`;
+      a.click();
+      
+      AdminUtils.showNotification('Data exported successfully', 'success');
+    }
+    
+    function importData(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        try {
+          const data = JSON.parse(event.target.result);
+          
+          if (data.settings) localStorage.setItem('noori_settings', JSON.stringify(data.settings));
+          if (data.submissions) localStorage.setItem('noori_submissions', JSON.stringify(data.submissions));
+          if (data.gallery) localStorage.setItem('noori_gallery', JSON.stringify(data.gallery));
+          if (data.pageContent) localStorage.setItem('noori_page_content', JSON.stringify(data.pageContent));
+          if (data.services) localStorage.setItem('noori_services', JSON.stringify(data.services));
+          if (data.packages) localStorage.setItem('noori_packages', JSON.stringify(data.packages));
+          
+          loadSettings();
+          AdminUtils.showNotification('Data imported successfully', 'success');
+        } catch (error) {
+          AdminUtils.showNotification('Error importing data: Invalid file format', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+    
+    function clearData() {
+      if (!confirm('Are you sure you want to clear ALL data? This cannot be undone!')) {
+        return;
+      }
+      
+      if (!confirm('This will delete all submissions, gallery images, and custom settings. Are you absolutely sure?')) {
+        return;
+      }
+      
+      localStorage.removeItem('noori_submissions');
+      localStorage.removeItem('noori_gallery');
+      localStorage.removeItem('noori_page_content');
+      localStorage.removeItem('noori_services');
+      localStorage.removeItem('noori_packages');
+      
+      AdminUtils.showNotification('All data cleared', 'success');
+      loadSettings();
+    }
+  </script>
+</body>
+</html>

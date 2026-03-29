@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Noori Flims Admin - Manage services and pricing">
+  <meta name="author" content="Noori Flims">
+  
+  <title>Services Manager - Noori Flims Admin</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📸</text></svg>">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="../css/style.css">
+  
+  <!-- Admin Styles -->
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+  <!-- Admin Sidebar -->
+  <aside class="admin-sidebar">
+    <div class="sidebar-header">
+      <a href="dashboard.html" class="sidebar-logo">
+        <span class="logo-icon">📸</span>
+        <span class="logo-text">Noori Flims</span>
+      </a>
+      <p style="font-size: 0.8rem; color: rgba(255,255,255,0.7); margin-top: 5px;">Admin Panel</p>
+    </div>
+    
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-link">
+        <i class="fas fa-tachometer-alt"></i> Dashboard
+      </a>
+      <a href="submissions.html" class="nav-link">
+        <i class="fas fa-clipboard-list"></i> Form Submissions
+      </a>
+      <a href="pages.html" class="nav-link">
+        <i class="fas fa-file-alt"></i> Page Content
+      </a>
+      <a href="gallery-manager.html" class="nav-link">
+        <i class="fas fa-images"></i> Gallery Manager
+      </a>
+      <a href="services-manager.html" class="nav-link active">
+        <i class="fas fa-concierge-bell"></i> Services Manager
+      </a>
+      <a href="settings.html" class="nav-link">
+        <i class="fas fa-cog"></i> Settings
+      </a>
+    </nav>
+    
+    <div class="sidebar-footer">
+      <a href="../index.html" class="nav-link" target="_blank">
+        <i class="fas fa-external-link-alt"></i> View Website
+      </a>
+      <a href="#" class="nav-link" id="logout-btn">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="admin-main">
+    <div class="admin-header">
+      <h1 class="admin-title">Services Manager</h1>
+      <p class="admin-subtitle">Edit service offerings and pricing packages</p>
+    </div>
+    
+    <!-- Services List -->
+    <div class="admin-card">
+      <h2 class="admin-card-title">Service Offerings</h2>
+      
+      <div id="services-list">
+        <!-- Services will be loaded here -->
+      </div>
+      
+      <button class="btn btn-primary" id="add-service-btn" style="margin-top: 20px;">
+        <i class="fas fa-plus"></i> Add New Service
+      </button>
+    </div>
+    
+    <!-- Pricing Packages -->
+    <div class="admin-card">
+      <h2 class="admin-card-title">Pricing Packages</h2>
+      
+      <div id="packages-list">
+        <!-- Packages will be loaded here -->
+      </div>
+      
+      <button class="btn btn-primary" id="add-package-btn" style="margin-top: 20px;">
+        <i class="fas fa-plus"></i> Add New Package
+      </button>
+    </div>
+    
+    <!-- Service Modal -->
+    <div id="service-modal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 2000; align-items: center; justify-content: center; padding: 20px;">
+      <div style="background: white; border-radius: 12px; max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto;">
+        <div style="padding: 25px; border-bottom: 1px solid #ecf0f1; display: flex; justify-content: space-between; align-items: center;">
+          <h2 style="margin: 0;" id="modal-title">Add New Service</h2>
+          <button id="close-modal" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #7f8c8d;">&times;</button>
+        </div>
+        <div style="padding: 25px;">
+          <form id="service-form">
+            <input type="hidden" id="service-id">
+            
+            <div class="admin-form-group">
+              <label class="admin-form-label">Service Name</label>
+              <input type="text" class="admin-form-input" id="service-name" required placeholder="e.g., Wedding Photography">
+            </div>
+            
+            <div class="admin-form-group">
+              <label class="admin-form-label">Description</label>
+              <textarea class="admin-form-textarea" id="service-description" required placeholder="Describe this service..."></textarea>
+            </div>
+            
+            <div class="admin-form-group">
+              <label class="admin-form-label">Icon (Font Awesome class)</label>
+              <input type="text" class="admin-form-input" id="service-icon" placeholder="e.g., fas fa-camera">
+            </div>
+            
+            <div class="admin-form-group">
+              <label class="admin-form-label">Price (optional)</label>
+              <input type="text" class="admin-form-input" id="service-price" placeholder="e.g., Starting at $1,500">
+            </div>
+            
+            <div class="admin-form-group">
+              <label class="admin-form-label">Features (one per line)</label>
+              <textarea class="admin-form-textarea" id="service-features" placeholder="Feature 1&#10;Feature 2&#10;Feature 3"></textarea>
+            </div>
+            
+            <div style="display: flex; gap: 15px; margin-top: 30px;">
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-save"></i> Save Service
+              </button>
+              <button type="button" class="btn btn-outline" id="cancel-btn">
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Admin JavaScript -->
+  <script src="../js/admin.js"></script>
+  <script>
+    let editingServiceId = null;
+    
+    document.addEventListener('DOMContentLoaded', function() {
+      // Check authentication
+      if (!AdminUtils.checkAuth()) {
+        window.location.href = 'login.html';
+        return;
+      }
+      
+      // Load services
+      loadServices();
+      loadPackages();
+      
+      // Event listeners
+      document.getElementById('add-service-btn').addEventListener('click', () => openServiceModal());
+      document.getElementById('add-package-btn').addEventListener('click', () => openPackageModal());
+      document.getElementById('service-form').addEventListener('submit', saveService);
+      document.getElementById('close-modal').addEventListener('click', closeServiceModal);
+      document.getElementById('cancel-btn').addEventListener('click', closeServiceModal);
+      document.getElementById('logout-btn').addEventListener('click', function(e) {
+        e.preventDefault();
+        AdminUtils.logout();
+      });
+      
+      document.getElementById('service-modal').addEventListener('click', function(e) {
+        if (e.target === this) {
+          closeServiceModal();
+        }
+      });
+    });
+    
+    function loadServices() {
+      const services = JSON.parse(localStorage.getItem('noori_services') || '[]');
+      const container = document.getElementById('services-list');
+      
+      if (services.length === 0) {
+        container.innerHTML = '<p style="text-align: center; color: var(--text-light); padding: 40px;">No services added yet. Click "Add New Service" to get started.</p>';
+        return;
+      }
+      
+      container.innerHTML = services.map(service => `
+        <div class="event-card">
+          <div class="event-date">
+            <i class="${service.icon || 'fas fa-camera'}" style="font-size: 1.5rem;"></i>
+          </div>
+          <div class="event-details" style="flex: 1;">
+            <h4>${service.name}</h4>
+            <p>${service.description}</p>
+            ${service.price ? `<p style="color: #D4AF37; font-weight: 600;">${service.price}</p>` : ''}
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <button class="btn btn-sm btn-primary" onclick="editService(${service.id})">
+              <i class="fas fa-edit"></i>
+            </button>
+            <button class="btn btn-sm btn-outline" onclick="deleteService(${service.id})" style="color: #e74c3c; border-color: #e74c3c;">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+    
+    function loadPackages() {
+      const packages = JSON.parse(localStorage.getItem('noori_packages') || '[]');
+      const container = document.getElementById('packages-list');
+      
+      if (packages.length === 0) {
+        container.innerHTML = '<p style="text-align: center; color: var(--text-light); padding: 40px;">No packages added yet. Click "Add New Package" to get started.</p>';
+        return;
+      }
+      
+      container.innerHTML = packages.map(pkg => `
+        <div class="event-card">
+          <div class="event-date">
+            <i class="fas fa-gift" style="font-size: 1.5rem;"></i>
+          </div>
+          <div class="event-details" style="flex: 1;">
+            <h4>${pkg.name}</h4>
+            <p>${pkg.description}</p>
+            <p style="color: #D4AF37; font-weight: 600; font-size: 1.2rem;">${pkg.price}</p>
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <button class="btn btn-sm btn-primary" onclick="editPackage(${pkg.id})">
+              <i class="fas fa-edit"></i>
+            </button>
+            <button class="btn btn-sm btn-outline" onclick="deletePackage(${pkg.id})" style="color: #e74c3c; border-color: #e74c3c;">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+    
+    function openServiceModal(service = null) {
+      editingServiceId = service ? service.id : null;
+      document.getElementById('modal-title').textContent = service ? 'Edit Service' : 'Add New Service';
+      
+      document.getElementById('service-id').value = service ? service.id : '';
+      document.getElementById('service-name').value = service ? service.name : '';
+      document.getElementById('service-description').value = service ? service.description : '';
+      document.getElementById('service-icon').value = service ? service.icon : '';
+      document.getElementById('service-price').value = service ? service.price : '';
+      document.getElementById('service-features').value = service ? (service.features || []).join('\n') : '';
+      
+      document.getElementById('service-modal').style.display = 'flex';
+    }
+    
+    function closeServiceModal() {
+      document.getElementById('service-modal').style.display = 'none';
+      editingServiceId = null;
+    }
+    
+    function saveService(e) {
+      e.preventDefault();
+      
+      const services = JSON.parse(localStorage.getItem('noori_services') || '[]');
+      
+      const serviceData = {
+        id: editingServiceId || Date.now(),
+        name: document.getElementById('service-name').value,
+        description: document.getElementById('service-description').value,
+        icon: document.getElementById('service-icon').value,
+        price: document.getElementById('service-price').value,
+        features: document.getElementById('service-features').value.split('\n').filter(f => f.trim())
+      };
+      
+      if (editingServiceId) {
+        const index = services.findIndex(s => s.id === editingServiceId);
+        if (index !== -1) {
+          services[index] = serviceData;
+        }
+      } else {
+        services.push(serviceData);
+      }
+      
+      localStorage.setItem('noori_services', JSON.stringify(services));
+      AdminUtils.showNotification('Service saved successfully', 'success');
+      closeServiceModal();
+      loadServices();
+    }
+    
+    function editService(id) {
+      const services = JSON.parse(localStorage.getItem('noori_services') || '[]');
+      const service = services.find(s => s.id === id);
+      if (service) {
+        openServiceModal(service);
+      }
+    }
+    
+    function deleteService(id) {
+      if (!confirm('Are you sure you want to delete this service?')) {
+        return;
+      }
+      
+      const services = JSON.parse(localStorage.getItem('noori_services') || '[]');
+      const filtered = services.filter(s => s.id !== id);
+      localStorage.setItem('noori_services', JSON.stringify(filtered));
+      AdminUtils.showNotification('Service deleted', 'success');
+      loadServices();
+    }
+    
+    function openPackageModal(pkg = null) {
+      // Similar to service modal but for packages
+      const name = prompt('Package Name:', pkg ? pkg.name : '');
+      if (!name) return;
+      
+      const description = prompt('Description:', pkg ? pkg.description : '');
+      const price = prompt('Price (e.g., $1,500):', pkg ? pkg.price : '');
+      
+      const packages = JSON.parse(localStorage.getItem('noori_packages') || '[]');
+      
+      if (pkg) {
+        const index = packages.findIndex(p => p.id === pkg.id);
+        if (index !== -1) {
+          packages[index] = { ...packages[index], name, description, price };
+        }
+      } else {
+        packages.push({
+          id: Date.now(),
+          name,
+          description,
+          price
+        });
+      }
+      
+      localStorage.setItem('noori_packages', JSON.stringify(packages));
+      AdminUtils.showNotification('Package saved successfully', 'success');
+      loadPackages();
+    }
+    
+    function editPackage(id) {
+      const packages = JSON.parse(localStorage.getItem('noori_packages') || '[]');
+      const pkg = packages.find(p => p.id === id);
+      if (pkg) {
+        openPackageModal(pkg);
+      }
+    }
+    
+    function deletePackage(id) {
+      if (!confirm('Are you sure you want to delete this package?')) {
+        return;
+      }
+      
+      const packages = JSON.parse(localStorage.getItem('noori_packages') || '[]');
+      const filtered = packages.filter(p => p.id !== id);
+      localStorage.setItem('noori_packages', JSON.stringify(filtered));
+      AdminUtils.showNotification('Package deleted', 'success');
+      loadPackages();
+    }
+  </script>
+</body>
+</html>

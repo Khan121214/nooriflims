@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Noori Flims Admin - Manage page content">
+  <meta name="author" content="Noori Flims">
+  
+  <title>Page Content - Noori Flims Admin</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📸</text></svg>">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="../css/style.css">
+  
+  <!-- Admin Styles -->
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+  <!-- Admin Sidebar -->
+  <aside class="admin-sidebar">
+    <div class="sidebar-header">
+      <a href="dashboard.html" class="sidebar-logo">
+        <span class="logo-icon">📸</span>
+        <span class="logo-text">Noori Flims</span>
+      </a>
+      <p style="font-size: 0.8rem; color: rgba(255,255,255,0.7); margin-top: 5px;">Admin Panel</p>
+    </div>
+    
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-link">
+        <i class="fas fa-tachometer-alt"></i> Dashboard
+      </a>
+      <a href="submissions.html" class="nav-link">
+        <i class="fas fa-clipboard-list"></i> Form Submissions
+      </a>
+      <a href="pages.html" class="nav-link active">
+        <i class="fas fa-file-alt"></i> Page Content
+      </a>
+      <a href="gallery-manager.html" class="nav-link">
+        <i class="fas fa-images"></i> Gallery Manager
+      </a>
+      <a href="services-manager.html" class="nav-link">
+        <i class="fas fa-concierge-bell"></i> Services Manager
+      </a>
+      <a href="settings.html" class="nav-link">
+        <i class="fas fa-cog"></i> Settings
+      </a>
+    </nav>
+    
+    <div class="sidebar-footer">
+      <a href="../index.html" class="nav-link" target="_blank">
+        <i class="fas fa-external-link-alt"></i> View Website
+      </a>
+      <a href="#" class="nav-link" id="logout-btn">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="admin-main">
+    <div class="admin-header">
+      <h1 class="admin-title">Page Content Manager</h1>
+      <p class="admin-subtitle">Edit titles, descriptions, and content for all pages</p>
+    </div>
+    
+    <!-- Page Selection -->
+    <div class="admin-card">
+      <div class="admin-form-group">
+        <label class="admin-form-label">Select Page to Edit</label>
+        <select class="admin-form-select" id="page-select">
+          <option value="home">Home Page</option>
+          <option value="about">About Us Page</option>
+          <option value="services">Services Page</option>
+          <option value="gallery">Gallery Page</option>
+          <option value="contact">Contact Page</option>
+        </select>
+      </div>
+    </div>
+    
+    <!-- Content Editor -->
+    <div class="admin-card" id="content-editor">
+      <h2 class="admin-card-title">Home Page Content</h2>
+      
+      <form id="content-form">
+        <div class="admin-form-group">
+          <label class="admin-form-label">Hero Title</label>
+          <input type="text" class="admin-form-input" id="hero-title" placeholder="Enter hero title">
+        </div>
+        
+        <div class="admin-form-group">
+          <label class="admin-form-label">Hero Subtitle</label>
+          <input type="text" class="admin-form-input" id="hero-subtitle" placeholder="Enter hero subtitle">
+        </div>
+        
+        <div class="admin-form-group">
+          <label class="admin-form-label">Hero Description</label>
+          <textarea class="admin-form-textarea" id="hero-description" placeholder="Enter hero description"></textarea>
+        </div>
+        
+        <div class="admin-form-group">
+          <label class="admin-form-label">Page Title</label>
+          <input type="text" class="admin-form-input" id="page-title" placeholder="Enter page title">
+        </div>
+        
+        <div class="admin-form-group">
+          <label class="admin-form-label">Page Subtitle</label>
+          <input type="text" class="admin-form-input" id="page-subtitle" placeholder="Enter page subtitle">
+        </div>
+        
+        <div style="display: flex; gap: 15px; margin-top: 30px;">
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-save"></i> Save Changes
+          </button>
+          <button type="button" class="btn btn-outline" id="reset-btn">
+            <i class="fas fa-undo"></i> Reset to Default
+          </button>
+        </div>
+      </form>
+    </div>
+    
+    <!-- Preview Section -->
+    <div class="admin-card">
+      <h2 class="admin-card-title">Preview</h2>
+      <div style="background: #f8f9fa; border-radius: 8px; padding: 30px; text-align: center;">
+        <p style="color: var(--primary-gold); font-family: 'Great Vibes', cursive; font-size: 1.5rem; margin-bottom: 10px;" id="preview-subtitle">Capturing Your Precious Moments</p>
+        <h1 style="font-size: 2.5rem; margin-bottom: 15px;" id="preview-title">Noori Flims</h1>
+        <p style="color: var(--text-light); max-width: 600px; margin: 0 auto;" id="preview-description">
+          Professional wedding photography, videography, and event arrangements in Sacramento, California.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Admin JavaScript -->
+  <script src="../js/admin.js"></script>
+  <script>
+    let currentPage = 'home';
+    
+    document.addEventListener('DOMContentLoaded', function() {
+      // Check authentication
+      if (!AdminUtils.checkAuth()) {
+        window.location.href = 'login.html';
+        return;
+      }
+      
+      // Load content
+      loadPageContent();
+      
+      // Event listeners
+      document.getElementById('page-select').addEventListener('change', function() {
+        currentPage = this.value;
+        loadPageContent();
+      });
+      
+      document.getElementById('content-form').addEventListener('submit', saveContent);
+      document.getElementById('reset-btn').addEventListener('click', resetContent);
+      document.getElementById('logout-btn').addEventListener('click', function(e) {
+        e.preventDefault();
+        AdminUtils.logout();
+      });
+      
+      // Live preview
+      document.getElementById('hero-title').addEventListener('input', updatePreview);
+      document.getElementById('hero-subtitle').addEventListener('input', updatePreview);
+      document.getElementById('hero-description').addEventListener('input', updatePreview);
+    });
+    
+    function loadPageContent() {
+      const content = AdminUtils.loadPageContent();
+      const pageContent = content[currentPage] || {};
+      
+      document.getElementById('hero-title').value = pageContent.heroTitle || '';
+      document.getElementById('hero-subtitle').value = pageContent.heroSubtitle || '';
+      document.getElementById('hero-description').value = pageContent.heroDescription || '';
+      document.getElementById('page-title').value = pageContent.pageTitle || '';
+      document.getElementById('page-subtitle').value = pageContent.pageSubtitle || '';
+      
+      // Update card title
+      const pageNames = {
+        home: 'Home Page',
+        about: 'About Us Page',
+        services: 'Services Page',
+        gallery: 'Gallery Page',
+        contact: 'Contact Page'
+      };
+      document.querySelector('.admin-card-title').textContent = `${pageNames[currentPage]} Content`;
+      
+      updatePreview();
+    }
+    
+    function saveContent(e) {
+      e.preventDefault();
+      
+      const content = AdminUtils.loadPageContent();
+      content[currentPage] = {
+        heroTitle: document.getElementById('hero-title').value,
+        heroSubtitle: document.getElementById('hero-subtitle').value,
+        heroDescription: document.getElementById('hero-description').value,
+        pageTitle: document.getElementById('page-title').value,
+        pageSubtitle: document.getElementById('page-subtitle').value
+      };
+      
+      AdminUtils.savePageContentToStorage(content);
+    }
+    
+    function resetContent() {
+      if (!confirm('Are you sure you want to reset to default content?')) {
+        return;
+      }
+      
+      const content = AdminUtils.loadPageContent();
+      delete content[currentPage];
+      AdminUtils.savePageContentToStorage(content);
+      loadPageContent();
+      AdminUtils.showNotification('Content reset to default', 'success');
+    }
+    
+    function updatePreview() {
+      document.getElementById('preview-title').textContent = 
+        document.getElementById('hero-title').value || 'Noori Flims';
+      document.getElementById('preview-subtitle').textContent = 
+        document.getElementById('hero-subtitle').value || 'Capturing Your Precious Moments';
+      document.getElementById('preview-description').textContent = 
+        document.getElementById('hero-description').value || 'Professional wedding photography, videography, and event arrangements in Sacramento, California.';
+    }
+  </script>
+</body>
+</html>

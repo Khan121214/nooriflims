@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Book your wedding photography, videography, or event services with Noori Flims. Easy date registration and service request form.">
+  <meta name="keywords" content="book wedding photographer, wedding photography booking, event booking form, Sacramento photographer booking">
+  <meta name="author" content="Noori Flims">
+  
+  <title>Book Your Date - Noori Flims | Wedding Photography & Videography</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📸</text></svg>">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">📸</span>
+        <span class="logo-text">Noori Flims</span>
+      </a>
+      
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="services.html" class="nav-link">Services</a></li>
+        <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+        <li><a href="booking.html" class="nav-link active">Book Now</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      
+      <div class="nav-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Banner -->
+  <section class="hero" style="min-height: 50vh; padding-top: 120px;">
+    <div class="hero-content">
+      <p class="hero-subtitle">Reserve Your Date</p>
+      <h1 class="hero-title">Book Your Event</h1>
+      <p class="hero-description">
+        Ready to capture your special moments? Fill out the form below to request 
+        your preferred date and tell us about your event.
+      </p>
+    </div>
+  </section>
+
+  <!-- Booking Form Section -->
+  <section class="section">
+    <div class="container">
+      <div style="max-width: 900px; margin: 0 auto;">
+        <div class="contact-form" style="box-shadow: var(--shadow-lg);">
+          <div class="text-center" style="margin-bottom: var(--spacing-xl);">
+            <h2 style="margin-bottom: var(--spacing-sm);">Event Booking Request</h2>
+            <p style="color: var(--text-light);">Please provide as much detail as possible so we can serve you better</p>
+          </div>
+          
+          <form id="booking-form">
+            <!-- Personal Information Section -->
+            <div style="margin-bottom: var(--spacing-xl);">
+              <h3 style="color: var(--primary-gold); margin-bottom: var(--spacing-md); border-bottom: 2px solid var(--primary-gold); padding-bottom: var(--spacing-xs);">
+                <i class="fas fa-user"></i> Personal Information
+              </h3>
+              
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md);">
+                <div class="form-group">
+                  <label class="form-label required">Full Name</label>
+                  <input type="text" class="form-input" name="fullName" required placeholder="Enter your full name">
+                </div>
+                
+                <div class="form-group">
+                  <label class="form-label required">Email Address</label>
+                  <input type="email" class="form-input" name="email" required placeholder="Enter your email address">
+                </div>
+                
+                <div class="form-group">
+                  <label class="form-label required">Phone Number</label>
+                  <input type="tel" class="form-input" name="phone" required placeholder="Enter your phone number">
+                </div>
+                
+                <div class="form-group">
+                  <label class="form-label">WhatsApp Number</label>
+                  <input type="tel" class="form-input" name="whatsapp" placeholder="Enter your WhatsApp number">
+                </div>
+              </div>
+            </div>
+            
+            <!-- Event Details Section -->
+            <div style="margin-bottom: var(--spacing-xl);">
+              <h3 style="color: var(--primary-gold); margin-bottom: var(--spacing-md); border-bottom: 2px solid var(--primary-gold); padding-bottom: var(--spacing-xs);">
+                <i class="fas fa-calendar-alt"></i> Event Details
+              </h3>
+              
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md);">
+                <div class="form-group">
+                  <label class="form-label required">Event Type</label>
+                  <select class="form-select" name="eventType" required>
+                    <option value="">Select event type</option>
+                    <option value="wedding">Wedding</option>
+                    <option value="engagement">Engagement</option>
+                    <option value="ceremony">Ceremony</option>
+                    <option value="reception">Reception</option>
+                    <option value="party">Party</option>
+                    <option value="corporate">Corporate Event</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                
+                <div class="form-group">
+                  <label class="form-label required">Event Date</label>
+                  <input type="date" class="form-input" name="eventDate" required id="event-date">
+                </div>
+                
+                <div class="form-group">
+                  <label class="form-label">Event Time</label>
+                  <input type="time" class="form-input" name="eventTime">
+                </div>
+                
+                <div class="form-group">
+                  <label class="form-label">Expected Guest Count</label>
+                  <input type="number" class="form-input" name="guestCount" placeholder="Approximate number of guests" min="1">
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label required">Venue/Location</label>
+                <input type="text" class="form-input" name="venue" required placeholder="Enter venue name and address">
+              </div>
+            </div>
+            
+            <!-- Services Section -->
+            <div style="margin-bottom: var(--spacing-xl);">
+              <h3 style="color: var(--primary-gold); margin-bottom: var(--spacing-md); border-bottom: 2px solid var(--primary-gold); padding-bottom: var(--spacing-xs);">
+                <i class="fas fa-camera"></i> Services Required
+              </h3>
+              
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md);">
+                <div class="form-checkbox">
+                  <input type="checkbox" id="photography" name="services" value="photography">
+                  <label for="photography">Photography</label>
+                </div>
+                
+                <div class="form-checkbox">
+                  <input type="checkbox" id="videography" name="services" value="videography">
+                  <label for="videography">Videography</label>
+                </div>
+                
+                <div class="form-checkbox">
+                  <input type="checkbox" id="arrangements" name="services" value="arrangements">
+                  <label for="arrangements">Event Arrangements</label>
+                </div>
+                
+                <div class="form-checkbox">
+                  <input type="checkbox" id="album" name="services" value="album">
+                  <label for="album">Wedding Album</label>
+                </div>
+                
+                <div class="form-checkbox">
+                  <input type="checkbox" id="drone" name="services" value="drone">
+                  <label for="drone">Drone Coverage</label>
+                </div>
+                
+                <div class="form-checkbox">
+                  <input type="checkbox" id="photobooth" name="services" value="photobooth">
+                  <label for="photobooth">Photo Booth</label>
+                </div>
+              </div>
+              
+              <div class="form-group" style="margin-top: var(--spacing-md);">
+                <label class="form-label">Budget Range</label>
+                <select class="form-select" name="budget">
+                  <option value="">Select your budget range</option>
+                  <option value="under-1500">Under $1,500</option>
+                  <option value="1500-2500">$1,500 - $2,500</option>
+                  <option value="2500-4000">$2,500 - $4,000</option>
+                  <option value="4000-6000">$4,000 - $6,000</option>
+                  <option value="over-6000">Over $6,000</option>
+                  <option value="flexible">Flexible</option>
+                </select>
+              </div>
+            </div>
+            
+            <!-- Additional Information Section -->
+            <div style="margin-bottom: var(--spacing-xl);">
+              <h3 style="color: var(--primary-gold); margin-bottom: var(--spacing-md); border-bottom: 2px solid var(--primary-gold); padding-bottom: var(--spacing-xs);">
+                <i class="fas fa-info-circle"></i> Additional Information
+              </h3>
+              
+              <div class="form-group">
+                <label class="form-label">Special Requirements or Requests</label>
+                <textarea class="form-textarea" name="requirements" placeholder="Tell us about any special requirements, themes, or specific shots you'd like..."></textarea>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">How did you hear about us?</label>
+                <select class="form-select" name="referral">
+                  <option value="">Select an option</option>
+                  <option value="google">Google Search</option>
+                  <option value="social-media">Social Media</option>
+                  <option value="friend">Friend/Family Referral</option>
+                  <option value="wedding-show">Wedding Show</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+            
+            <!-- Terms and Conditions -->
+            <div style="margin-bottom: var(--spacing-lg);">
+              <div class="form-checkbox">
+                <input type="checkbox" id="terms" name="terms" required>
+                <label for="terms">
+                  I agree to the <a href="#" style="color: var(--primary-gold);">Terms and Conditions</a> and 
+                  <a href="#" style="color: var(--primary-gold);">Privacy Policy</a>
+                </label>
+              </div>
+            </div>
+            
+            <!-- Submit Button -->
+            <div class="text-center">
+              <button type="submit" class="btn btn-primary btn-lg" style="min-width: 300px;">
+                <i class="fas fa-paper-plane"></i> Submit Booking Request
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What Happens Next Section -->
+  <section class="section bg-light">
+    <div class="container">
+      <div class="section-title">
+        <h2>What Happens Next?</h2>
+        <p>Our simple booking process</p>
+      </div>
+      
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-paper-plane"></i>
+          </div>
+          <h3>1. Submit Request</h3>
+          <p>Fill out the booking form with your event details and requirements.</p>
+        </div>
+        
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-phone"></i>
+          </div>
+          <h3>2. We Contact You</h3>
+          <p>Our team will reach out within 24 hours to discuss your event.</p>
+        </div>
+        
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-handshake"></i>
+          </div>
+          <h3>3. Consultation</h3>
+          <p>We'll schedule a consultation to understand your vision and needs.</p>
+        </div>
+        
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <h3>4. Confirmation</h3>
+          <p>Once everything is agreed upon, we'll confirm your booking.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact CTA Section -->
+  <section class="section">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3 style="margin-bottom: var(--spacing-md);">Have Questions?</h3>
+          <p style="margin-bottom: var(--spacing-lg);">
+            If you have any questions about our services or the booking process, 
+            don't hesitate to reach out. We're here to help!
+          </p>
+          
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fab fa-whatsapp"></i>
+            </div>
+            <div class="contact-details">
+              <h4>WhatsApp</h4>
+              <p><a href="https://wa.me/93794598807" target="_blank">+93794598807</a></p>
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div class="contact-details">
+              <h4>Email</h4>
+              <p><a href="mailto:jk.khb2050@gmail.com">jk.khb2050@gmail.com</a></p>
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div class="contact-details">
+              <h4>Location</h4>
+              <p>California, Sacramento</p>
+            </div>
+          </div>
+        </div>
+        
+        <div style="display: flex; align-items: center; justify-content: center;">
+          <div style="text-align: center; padding: var(--spacing-xl); background: linear-gradient(135deg, var(--primary-gold), var(--accent-brown)); border-radius: var(--radius-lg); color: white;">
+            <i class="fab fa-whatsapp" style="font-size: 4rem; margin-bottom: var(--spacing-md);"></i>
+            <h3 style="color: white; margin-bottom: var(--spacing-sm);">Quick Response</h3>
+            <p style="color: rgba(255,255,255,0.9); margin-bottom: var(--spacing-md);">
+              For faster response, chat with us directly on WhatsApp
+            </p>
+            <a href="https://wa.me/93794598807" class="btn btn-whatsapp" target="_blank">
+              <i class="fab fa-whatsapp"></i> Chat Now
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-section">
+          <h3>Noori Flims</h3>
+          <p>
+            Professional wedding photography, videography, and event arrangements 
+            in Sacramento, California. We capture your precious moments with elegance 
+            and artistry.
+          </p>
+          <div class="footer-social">
+            <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="https://wa.me/93794598807" class="social-link" aria-label="WhatsApp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="booking.html">Book Now</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-section">
+          <h3>Our Services</h3>
+          <ul class="footer-links">
+            <li><a href="services.html">Wedding Photography</a></li>
+            <li><a href="services.html">Engagement Sessions</a></li>
+            <li><a href="services.html">Ceremony Coverage</a></li>
+            <li><a href="services.html">Professional Videography</a></li>
+            <li><a href="services.html">Event Arrangements</a></li>
+            <li><a href="services.html">Custom Packages</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-section">
+          <h3>Contact Info</h3>
+          <ul class="footer-links">
+            <li><i class="fas fa-map-marker-alt"></i> California, Sacramento</li>
+            <li><i class="fas fa-envelope"></i> <a href="mailto:jk.khb2050@gmail.com">jk.khb2050@gmail.com</a></li>
+            <li><i class="fab fa-whatsapp"></i> <a href="https://wa.me/93794598807" target="_blank">+93794598807</a></li>
+            <li><i class="fas fa-clock"></i> Mon - Sat: 9AM - 7PM</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2024 Noori Flims. All Rights Reserved. | Designed with ❤️ for capturing beautiful moments</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Float Button -->
+  <a href="https://wa.me/93794598807" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- Main JavaScript -->
+  <script src="js/main.js"></script>
+  
+  <!-- Date Picker Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const dateInput = document.getElementById('event-date');
+      
+      if (dateInput) {
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+        
+        // Set default value to 3 months from now
+        const defaultDate = new Date();
+        defaultDate.setMonth(defaultDate.getMonth() + 3);
+        dateInput.value = defaultDate.toISOString().split('T')[0];
+      }
+    });
+  </script>
+</body>
+</html>

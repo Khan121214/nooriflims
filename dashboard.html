@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Noori Flims Admin Dashboard - Manage bookings, gallery, and website content.">
+  <meta name="author" content="Noori Flims">
+  
+  <title>Dashboard - Noori Flims Admin</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📸</text></svg>">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="../css/style.css">
+  
+  <!-- Admin Styles -->
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+  <!-- Admin Sidebar -->
+  <aside class="admin-sidebar">
+    <div class="sidebar-header">
+      <a href="dashboard.html" class="sidebar-logo">
+        <span class="logo-icon">📸</span>
+        <span class="logo-text">Noori Flims</span>
+      </a>
+      <p style="font-size: 0.8rem; color: rgba(255,255,255,0.7); margin-top: 5px;">Admin Panel</p>
+    </div>
+    
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-link active">
+        <i class="fas fa-tachometer-alt"></i> Dashboard
+      </a>
+      <a href="submissions.html" class="nav-link">
+        <i class="fas fa-clipboard-list"></i> Form Submissions
+      </a>
+      <a href="pages.html" class="nav-link">
+        <i class="fas fa-file-alt"></i> Page Content
+      </a>
+      <a href="gallery-manager.html" class="nav-link">
+        <i class="fas fa-images"></i> Gallery Manager
+      </a>
+      <a href="services-manager.html" class="nav-link">
+        <i class="fas fa-concierge-bell"></i> Services Manager
+      </a>
+      <a href="settings.html" class="nav-link">
+        <i class="fas fa-cog"></i> Settings
+      </a>
+    </nav>
+    
+    <div class="sidebar-footer">
+      <a href="../index.html" class="nav-link" target="_blank">
+        <i class="fas fa-external-link-alt"></i> View Website
+      </a>
+      <a href="#" class="nav-link" id="logout-btn">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="admin-main">
+    <div class="admin-header">
+      <h1 class="admin-title">Dashboard</h1>
+      <p class="admin-subtitle">Welcome back! Here's what's happening with your business.</p>
+    </div>
+    
+    <!-- Stats Grid -->
+    <div class="admin-grid">
+      <div class="stat-card">
+        <div class="stat-icon" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+          <i class="fas fa-clipboard-list"></i>
+        </div>
+        <div class="stat-info">
+          <h3 id="total-submissions">0</h3>
+          <p>Total Submissions</p>
+        </div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+          <i class="fas fa-clock"></i>
+        </div>
+        <div class="stat-info">
+          <h3 id="pending-bookings">0</h3>
+          <p>Pending Bookings</p>
+        </div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+          <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="stat-info">
+          <h3 id="confirmed-bookings">0</h3>
+          <p>Confirmed Bookings</p>
+        </div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+          <i class="fas fa-images"></i>
+        </div>
+        <div class="stat-info">
+          <h3 id="gallery-images">0</h3>
+          <p>Gallery Images</p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Quick Actions -->
+    <div class="admin-card">
+      <h2 class="admin-card-title">Quick Actions</h2>
+      <div class="quick-actions">
+        <a href="submissions.html" class="quick-action-btn">
+          <i class="fas fa-eye"></i>
+          <span>View Submissions</span>
+        </a>
+        <a href="gallery-manager.html" class="quick-action-btn">
+          <i class="fas fa-plus"></i>
+          <span>Add Gallery Image</span>
+        </a>
+        <a href="pages.html" class="quick-action-btn">
+          <i class="fas fa-edit"></i>
+          <span>Edit Pages</span>
+        </a>
+        <a href="settings.html" class="quick-action-btn">
+          <i class="fas fa-cog"></i>
+          <span>Settings</span>
+        </a>
+      </div>
+    </div>
+    
+    <!-- Recent Submissions -->
+    <div class="admin-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2 class="admin-card-title" style="margin-bottom: 0;">Recent Submissions</h2>
+        <a href="submissions.html" class="btn btn-primary btn-sm">View All</a>
+      </div>
+      
+      <div class="admin-table-container">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Event Type</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="recent-submissions">
+            <tr>
+              <td colspan="5" style="text-align: center; padding: 40px; color: var(--text-light);">
+                No submissions yet. Submissions will appear here once customers start booking.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    
+    <!-- Upcoming Events -->
+    <div class="admin-card">
+      <h2 class="admin-card-title">Upcoming Events</h2>
+      <div id="upcoming-events">
+        <p style="text-align: center; color: var(--text-light); padding: 40px;">
+          No upcoming events. Confirmed bookings will appear here.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Admin JavaScript -->
+  <script src="../js/admin.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Check authentication
+      if (!checkAuth()) {
+        window.location.href = 'login.html';
+        return;
+      }
+      
+      // Load dashboard data
+      loadDashboardData();
+      
+      // Logout handler
+      document.getElementById('logout-btn').addEventListener('click', function(e) {
+        e.preventDefault();
+        logout();
+      });
+    });
+    
+    function loadDashboardData() {
+      // Get submissions from localStorage
+      const submissions = JSON.parse(localStorage.getItem('noori_submissions') || '[]');
+      const bookingSubmissions = submissions.filter(s => s.formType === 'booking-form');
+      const galleryImages = JSON.parse(localStorage.getItem('noori_gallery') || '[]');
+      
+      // Update stats
+      document.getElementById('total-submissions').textContent = submissions.length;
+      document.getElementById('pending-bookings').textContent = bookingSubmissions.filter(s => s.status === 'pending').length;
+      document.getElementById('confirmed-bookings').textContent = bookingSubmissions.filter(s => s.status === 'confirmed').length;
+      document.getElementById('gallery-images').textContent = galleryImages.length;
+      
+      // Load recent submissions
+      const recentSubmissions = submissions.slice(0, 5);
+      const tbody = document.getElementById('recent-submissions');
+      
+      if (recentSubmissions.length > 0) {
+        tbody.innerHTML = recentSubmissions.map(submission => `
+          <tr>
+            <td>${submission.fullName || submission.name || 'N/A'}</td>
+            <td>${submission.eventType || submission.subject || 'N/A'}</td>
+            <td>${submission.eventDate ? formatDate(submission.eventDate) : 'N/A'}</td>
+            <td><span class="status-badge status-${submission.status || 'pending'}">${submission.status || 'pending'}</span></td>
+            <td>
+              <a href="submissions.html" class="btn btn-sm btn-primary">View</a>
+            </td>
+          </tr>
+        `).join('');
+      }
+      
+      // Load upcoming events
+      const upcomingEvents = bookingSubmissions
+        .filter(s => s.status === 'confirmed' && new Date(s.eventDate) >= new Date())
+        .sort((a, b) => new Date(a.eventDate) - new Date(b.eventDate))
+        .slice(0, 3);
+      
+      const upcomingContainer = document.getElementById('upcoming-events');
+      
+      if (upcomingEvents.length > 0) {
+        upcomingContainer.innerHTML = upcomingEvents.map(event => `
+          <div class="event-card">
+            <div class="event-date">
+              <span class="event-day">${new Date(event.eventDate).getDate()}</span>
+              <span class="event-month">${new Date(event.eventDate).toLocaleString('default', { month: 'short' })}</span>
+            </div>
+            <div class="event-details">
+              <h4>${event.fullName}</h4>
+              <p>${event.eventType} - ${event.venue}</p>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+    
+    function formatDate(dateString) {
+      const options = { year: 'numeric', month: 'short', day: 'numeric' };
+      return new Date(dateString).toLocaleDateString('en-US', options);
+    }
+  </script>
+</body>
+</html>
